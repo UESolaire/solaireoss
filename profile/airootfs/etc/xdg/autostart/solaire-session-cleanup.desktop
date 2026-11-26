@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=SolaireOS session cleanup
+Exec=/usr/lib/solaire/session-cleanup
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=1

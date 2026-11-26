@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>SolaireOS</vendor>
+
+  <!-- The person sitting at the PC can switch between desktop and Game Mode without a password -->
+  <action id="org.solaireos.set-session">
+    <description>Switch between the desktop and Game Mode</description>
+    <message>Authentication is required to change the session</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/solaire/set-session</annotate>
+  </action>
+
+  <!-- ...and change the Ryzen X3D core preference -->
+  <action id="org.solaireos.x3d">
+    <description>Change the CPU V-Cache preference</description>
+    <message>Authentication is required to change the CPU preference</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/solaire/x3d-helper</annotate>
+  </action>
+</policyconfig>

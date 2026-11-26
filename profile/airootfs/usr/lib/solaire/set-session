@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Root helper (run through pkexec): choose the session SDDM logs into next.
+#   set-session gamemode|plasma   one-off switch for the calling user
+#   set-session boot-gamemode     always start in Game Mode at power-on
+#   set-session boot-desktop      normal login screen at power-on
+#   set-session clear             remove a one-off switch
+set -euo pipefail
+CONF=/etc/sddm.conf.d/zz-solaire-session.conf
+BOOT=/etc/sddm.conf.d/zz-solaire-boot.conf
+uid="${PKEXEC_UID:-}"
+[[ -n $uid ]] || { echo "must be run via pkexec" >&2; exit 1; }
+user="$(id -nu "$uid")"
+mkdir -p /etc/sddm.conf.d
+
+write() { # file session relogin
+  printf '[Autologin]\nUser=%s\nSession=%s\nRelogin=%s\n' "$user" "$2" "$3" > "$1"
+}
+
+case "${1:-}" in
+  gamemode)      write "$CONF" solaire-gamemode.desktop true ;;
+  plasma)        write "$CONF" plasma.desktop true ;;
+  clear)         rm -f "$CONF" ;;
+  boot-gamemode) write "$BOOT" solaire-gamemode.desktop false ;;
+  boot-desktop)  rm -f "$BOOT" ;;
+  *) echo "usage: set-session gamemode|plasma|clear|boot-gamemode|boot-desktop" >&2; exit 2 ;;
+esac

@@ -1,0 +1,99 @@
+# ---- SolaireOS packages (added on top of Arch's releng list) ----
+# Base system & boot (dual boot with Windows via GRUB + os-prober)
+base
+base-devel
+linux
+linux-headers
+linux-firmware
+amd-ucode
+grub
+os-prober
+efibootmgr
+btrfs-progs
+ntfs-3g
+dosfstools
+sudo
+git
+python
+
+# NVIDIA RTX 50-series (Blackwell needs the open kernel modules)
+nvidia-open
+nvidia-utils
+lib32-nvidia-utils
+nvidia-settings
+egl-wayland
+vulkan-icd-loader
+lib32-vulkan-icd-loader
+
+# Desktop: KDE Plasma 6 (Wayland)
+plasma-meta
+kdeplasma-addons
+sddm
+kde-gtk-config
+xdg-desktop-portal-kde
+dolphin
+konsole
+kate
+ark
+gwenview
+spectacle
+kcalc
+kdialog
+plasma-nm
+plasma-pa
+bluedevil
+powerdevil
+networkmanager
+bluez
+bluez-utils
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+lib32-pipewire
+noto-fonts
+noto-fonts-emoji
+ttf-liberation
+inter-font
+
+# Gaming
+steam
+gamescope
+gamemode
+lib32-gamemode
+mangohud
+lib32-mangohud
+discord
+openrgb
+
+# Google Chrome dependencies (Chrome itself is fetched from Google during install)
+gtk3
+nss
+libxss
+libcups
+alsa-lib
+xdg-utils
+
+# Live installer only (removed after install)
+cage
+mpv
+calamares
+ckbcomp
+
+# Swap in RAM instead of a swap partition
+zram-generator
+
+# Control Centre: external monitor brightness (DDC/CI)
+ddcutil
+# Game Mode Settings app
+pyside6
+qt6-declarative
+qqc2-desktop-style
+
+# Game Mode "apps on another screen" layer
+sway
+swaybg
+
+# ProtonUp-Qt (Flatpak), Decky plugin unpacking
+flatpak
+unzip

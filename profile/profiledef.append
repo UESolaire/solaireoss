@@ -1,0 +1,19 @@
+
+# --- SolaireOS additions ---
+file_permissions+=(
+  ["/root/.zlogin"]="0:0:644"
+  ["/usr/local/bin/solaire-live-installer"]="0:0:755"
+  ["/usr/local/bin/solaire-installer-helper"]="0:0:755"
+  ["/usr/bin/solaire-gamemode-session"]="0:0:755"
+  ["/usr/bin/solaire-gamemode-settings"]="0:0:755"
+  ["/usr/bin/solaire-second-screen"]="0:0:755"
+  ["/usr/bin/solaire-x3d"]="0:0:755"
+  ["/usr/bin/steamos-session-select"]="0:0:755"
+  ["/usr/lib/solaire/x3d-helper"]="0:0:755"
+  ["/usr/lib/solaire/set-session"]="0:0:755"
+  ["/usr/lib/solaire/postinstall.sh"]="0:0:755"
+  ["/usr/lib/solaire/install-chrome.sh"]="0:0:755"
+  ["/usr/lib/solaire/install-decky.sh"]="0:0:755"
+  ["/usr/bin/solaire-gaming-setup"]="0:0:755"
+  ["/usr/lib/solaire/session-cleanup"]="0:0:755"
+)

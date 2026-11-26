@@ -1,0 +1,13 @@
+[General]
+ColorScheme=SolaireDark
+font=Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+menuFont=Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+toolBarFont=Inter,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+AccentColor=255,138,77
+
+[KDE]
+LookAndFeelPackage=org.solaireos.desktop
+SingleClick=false
+
+[Icons]
+Theme=breeze-dark

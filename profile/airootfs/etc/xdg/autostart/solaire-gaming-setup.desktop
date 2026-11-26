@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=SolaireOS gaming setup
+Exec=/usr/bin/solaire-gaming-setup
+NoDisplay=true
+X-KDE-autostart-phase=1

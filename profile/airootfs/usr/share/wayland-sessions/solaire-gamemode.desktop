@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=SolaireOS Game Mode
+Comment=Full-screen Steam Big Picture session
+Exec=/usr/bin/solaire-gamemode-session
+Type=Application
+DesktopNames=gamescope

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="296" height="58" viewBox="0 0 296 58">
+<g id="topleft"><rect x="0" y="0" width="16" height="16" fill="#000" opacity="0"/><path d="M0,16 A16,16 0 0 1 16,0 L16,16 Z" fill="#1a1224" fill-opacity="0.58"/><path d="M0.5,16 A15.5,15.5 0 0 1 16,0.5" fill="none" stroke="#ffffff" stroke-opacity="0.38" stroke-width="1"/></g>
+<g id="top"><rect x="16" y="0" width="16" height="16" fill="#000" opacity="0"/><rect x="16" y="0" width="16" height="16" fill="#1a1224" fill-opacity="0.58"/><line x1="16" y1="0.5" x2="32" y2="0.5" stroke="#ffffff" stroke-opacity="0.38" stroke-width="1"/></g>
+<g id="topright"><rect x="32" y="0" width="16" height="16" fill="#000" opacity="0"/><path d="M32,0 A16,16 0 0 1 48,16 L32,16 Z" fill="#1a1224" fill-opacity="0.58"/><path d="M32,0.5 A15.5,15.5 0 0 1 47.5,16" fill="none" stroke="#ffffff" stroke-opacity="0.38" stroke-width="1"/></g>
+<g id="left"><rect x="0" y="16" width="16" height="16" fill="#000" opacity="0"/><rect x="0" y="16" width="16" height="16" fill="#1a1224" fill-opacity="0.58"/><line x1="0.5" y1="16" x2="0.5" y2="32" stroke="#ffdcb4" stroke-opacity="0.30" stroke-width="1"/></g>
+<g id="center"><rect x="16" y="16" width="16" height="16" fill="#000" opacity="0"/><rect x="16" y="16" width="16" height="16" fill="#1a1224" fill-opacity="0.58"/></g>
+<g id="right"><rect x="32" y="16" width="16" height="16" fill="#000" opacity="0"/><rect x="32" y="16" width="16" height="16" fill="#1a1224" fill-opacity="0.58"/><line x1="47.5" y1="16" x2="47.5" y2="32" stroke="#ffdcb4" stroke-opacity="0.30" stroke-width="1"/></g>
+<g id="bottomleft"><rect x="0" y="32" width="16" height="16" fill="#000" opacity="0"/><path d="M16,48 A16,16 0 0 1 0,32 L16,32 Z" fill="#1a1224" fill-opacity="0.58"/><path d="M16,47.5 A15.5,15.5 0 0 1 0.5,32" fill="none" stroke="#ffdcb4" stroke-opacity="0.30" stroke-width="1"/></g>
+<g id="bottom"><rect x="16" y="32" width="16" height="16" fill="#000" opacity="0"/><rect x="16" y="32" width="16" height="16" fill="#1a1224" fill-opacity="0.58"/><line x1="16" y1="47.5" x2="32" y2="47.5" stroke="#ffdcb4" stroke-opacity="0.30" stroke-width="1"/></g>
+<g id="bottomright"><rect x="32" y="32" width="16" height="16" fill="#000" opacity="0"/><path d="M48,32 A16,16 0 0 1 32,48 L32,32 Z" fill="#1a1224" fill-opacity="0.58"/><path d="M47.5,32 A15.5,15.5 0 0 1 32,47.5" fill="none" stroke="#ffdcb4" stroke-opacity="0.30" stroke-width="1"/></g>
+<rect id="hint-top-margin" x="58" y="0" width="2" height="10" fill="#000" opacity="0"/>
+<rect id="hint-bottom-margin" x="88" y="0" width="2" height="10" fill="#000" opacity="0"/>
+<rect id="hint-left-margin" x="118" y="0" width="10" height="2" fill="#000" opacity="0"/>
+<rect id="hint-right-margin" x="148" y="0" width="10" height="2" fill="#000" opacity="0"/>
+<g id="mask-topleft"><rect x="208" y="0" width="16" height="16" fill="#000" opacity="0"/><path d="M208,16 A16,16 0 0 1 224,0 L224,16 Z" fill="#000000"/></g>
+<g id="mask-top"><rect x="224" y="0" width="16" height="16" fill="#000" opacity="0"/><rect x="224" y="0" width="16" height="16" fill="#000000"/></g>
+<g id="mask-topright"><rect x="240" y="0" width="16" height="16" fill="#000" opacity="0"/><path d="M240,0 A16,16 0 0 1 256,16 L240,16 Z" fill="#000000"/></g>
+<g id="mask-left"><rect x="208" y="16" width="16" height="16" fill="#000" opacity="0"/><rect x="208" y="16" width="16" height="16" fill="#000000"/></g>
+<g id="mask-center"><rect x="224" y="16" width="16" height="16" fill="#000" opacity="0"/><rect x="224" y="16" width="16" height="16" fill="#000000"/></g>
+<g id="mask-right"><rect x="240" y="16" width="16" height="16" fill="#000" opacity="0"/><rect x="240" y="16" width="16" height="16" fill="#000000"/></g>
+<g id="mask-bottomleft"><rect x="208" y="32" width="16" height="16" fill="#000" opacity="0"/><path d="M224,48 A16,16 0 0 1 208,32 L224,32 Z" fill="#000000"/></g>
+<g id="mask-bottom"><rect x="224" y="32" width="16" height="16" fill="#000" opacity="0"/><rect x="224" y="32" width="16" height="16" fill="#000000"/></g>
+<g id="mask-bottomright"><rect x="240" y="32" width="16" height="16" fill="#000" opacity="0"/><path d="M256,32 A16,16 0 0 1 240,48 L240,32 Z" fill="#000000"/></g>
+</svg>

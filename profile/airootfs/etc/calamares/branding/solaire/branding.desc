@@ -1,0 +1,40 @@
+---
+componentName: solaire
+
+# Full screen like Windows setup; no step list on the side, one page at a time.
+windowExpanding: fullscreen
+windowSize: 1280px,800px
+windowPlacement: center
+sidebar: none
+navigation: qml
+
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+
+strings:
+    productName:         "SolaireOS"
+    shortProductName:    "SolaireOS"
+    version:             "1.0"
+    shortVersion:        "1.0"
+    versionedName:       "SolaireOS 1.0"
+    shortVersionedName:  "SolaireOS 1.0"
+    bootloaderEntryName: "SolaireOS"
+    productUrl:          ""
+    supportUrl:          ""
+    knownIssuesUrl:      ""
+    releaseNotesUrl:     ""
+    donateUrl:           ""
+
+images:
+    productLogo:    "logo.png"
+    productIcon:    "logo.png"
+    productWelcome: "welcome.png"
+
+slideshow:    "show.qml"
+slideshowAPI: 2
+
+style:
+   SidebarBackground:        "#141019"
+   SidebarText:              "#F4EEF8"
+   SidebarTextCurrent:       "#1A1028"
+   SidebarBackgroundCurrent: "#FF8A4D"

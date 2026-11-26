@@ -1,0 +1,28 @@
+# SolaireOS Game Mode settings (system default).
+# Your own settings live in ~/.config/solaire/gamemode.conf and win over these.
+# Change them with "Game Mode Settings" in the app menu.
+
+# Screen Game Mode opens on, e.g. DP-1 or HDMI-A-1 (empty = main screen)
+OUTPUT=
+# Resolution / refresh (empty = the screen's native mode)
+WIDTH=
+HEIGHT=
+REFRESH=
+# 1 = on, 0 = off
+VRR=1
+HDR=0
+OVERLAY=1
+# Prefer the 9950X3D's V-Cache cores while in Game Mode (cache | frequency | leave)
+X3D=cache
+# Start in Game Mode when the PC turns on
+BOOT_TO_GAMEMODE=0
+
+# Other screens in Game Mode: off (black, best performance) | apps
+SECOND_SCREEN=off
+# Screen used for apps (e.g. HDMI-A-1), apps opened there, and the launcher
+SECOND_OUTPUT=
+SECOND_APPS=discord
+SECOND_LAUNCHER=1
+
+# Discord activity for Windows (Proton) games: 1 = on, 0 = off
+DISCORD_BRIDGE=1

@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Ryzen X3D core preference (9950X3D has one CCD with extra V-Cache).
+#   solaire-x3d cache       prefer the V-Cache cores (best for most games)
+#   solaire-x3d frequency   prefer the higher-clocked cores (desktop / work)
+#   solaire-x3d status
+# Uses the kernel's amd_x3d_vcache driver (Linux 6.13+). Note: Linux has no
+# Windows-style "core parking"; this sets the scheduler's core preference.
+set -uo pipefail
+mode="${1:-status}"
+f="$(ls /sys/bus/platform/drivers/amd_x3d_vcache/*/amd_x3d_mode 2>/dev/null | head -n1)"
+if [[ -z $f ]]; then
+  echo "X3D control not available (needs a Ryzen X3D CPU, Linux 6.13+, and the option enabled in BIOS)." >&2
+  exit 1
+fi
+case "$mode" in
+  status) cat "$f" ;;
+  cache|frequency)
+    [[ "$(cat "$f")" == "$mode" ]] && exit 0
+    pkexec /usr/lib/solaire/x3d-helper "$mode" ;;
+  *) echo "usage: solaire-x3d cache|frequency|status" >&2; exit 2 ;;
+esac

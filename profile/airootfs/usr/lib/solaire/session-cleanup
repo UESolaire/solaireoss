@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Called at the start of each desktop / Game Mode session: a one-off session
+# switch should only apply once, so remove it after it has been used.
+[[ -f /etc/sddm.conf.d/zz-solaire-session.conf ]] || exit 0
+exec pkexec /usr/lib/solaire/set-session clear

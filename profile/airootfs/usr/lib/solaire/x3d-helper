@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Root helper (via pkexec) for solaire-x3d. Accepts only "cache" or "frequency".
+set -euo pipefail
+case "${1:-}" in cache|frequency) ;; *) echo "invalid mode" >&2; exit 2 ;; esac
+for f in /sys/bus/platform/drivers/amd_x3d_vcache/*/amd_x3d_mode; do
+  [[ -w $f ]] && echo "$1" > "$f"
+done

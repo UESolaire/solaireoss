@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Switch between the desktop and Game Mode, like SteamOS.
+#   steamos-session-select gamescope   -> Game Mode
+#   steamos-session-select plasma      -> desktop (Steam's "Switch to Desktop" calls this)
+set -uo pipefail
+target="${1:-plasma}"
+
+case "$target" in
+  gamescope|gamemode|game) target=gamemode ;;
+  plasma|plasmawayland|desktop|*) target=plasma ;;
+esac
+
+# Tell the display manager which session to start next (needs no password; see polkit rule)
+pkexec /usr/lib/solaire/set-session "$target" || { echo "could not switch session" >&2; exit 1; }
+
+# End the current session; SDDM then logs straight into the chosen one
+if [[ ${XDG_CURRENT_DESKTOP:-} == *KDE* ]]; then
+  qdbus6 org.kde.Shutdown /Shutdown org.kde.Shutdown.logout 2>/dev/null \
+    || loginctl terminate-session "${XDG_SESSION_ID:-}"
+else
+  steam -shutdown 2>/dev/null &
+  sleep 8
+  loginctl terminate-session "${XDG_SESSION_ID:-}" 2>/dev/null || true
+fi

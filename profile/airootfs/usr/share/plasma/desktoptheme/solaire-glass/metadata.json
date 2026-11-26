@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "Plasma/Theme",
+    "KPlugin": {
+        "Authors": [ { "Name": "SolaireOS" } ],
+        "Description": "Frosted, warm-tinted glass panels and popups",
+        "Id": "solaire-glass",
+        "License": "GPL-2.0-or-later",
+        "Name": "Solaire Glass",
+        "Version": "1.0"
+    },
+    "X-Plasma-API": "5.0"
+}

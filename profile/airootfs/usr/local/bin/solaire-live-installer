@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Starts the SolaireOS installer as a full-screen kiosk (cage) with quiet
+# background music. The installer's bottom bar has Music and Light/Dark
+# buttons (handled by solaire-installer-helper). If the installer exits, you
+# land on a console prompt.
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+mkdir -p "$XDG_RUNTIME_DIR" && chmod 700 "$XDG_RUNTIME_DIR"
+export DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=$XDG_RUNTIME_DIR/bus}"
+export QT_QPA_PLATFORM=wayland
+export QT_QPA_PLATFORMTHEME=kde          # lets the colour scheme change while running
+export QT_QUICK_CONTROLS_STYLE=org.kde.desktop
+
+# Dark by default
+plasma-apply-colorscheme SolaireDark >/dev/null 2>&1 || true
+
+MUSIC=/usr/share/solaire/installer-music.ogg
+MUSIC_PID=
+if [[ -f $MUSIC ]] && command -v mpv >/dev/null; then
+  rm -f /tmp/solaire-mpv.sock
+  mpv --no-video --really-quiet --loop=inf --volume=35 \
+      --input-ipc-server=/tmp/solaire-mpv.sock "$MUSIC" &
+  MUSIC_PID=$!
+fi
+
+/usr/local/bin/solaire-installer-helper &
+HELPER_PID=$!
+
+# -d: no client-side decorations; -s: allow VT switching (Ctrl+Alt+F2 = console)
+cage -d -s -- calamares -D 6 >/tmp/calamares.log 2>&1
+STATUS=$?
+
+kill "$HELPER_PID" ${MUSIC_PID:+"$MUSIC_PID"} 2>/dev/null
+echo
+echo "SolaireOS installer exited (status $STATUS). Log: /tmp/calamares.log"
+echo "Run 'solaire-live-installer' to start it again, or 'reboot'."
+exec zsh -l

@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Per-user gaming setup, run at the start of every desktop and Game Mode
+# session (quick and safe to repeat):
+#  * puts the Discord IPC bridge where Proton games can reach it (home folder,
+#    which Steam's container can see; /usr can't be seen from inside it)
+#  * enables Steam's UI debugging port, which Decky Loader needs for plugins
+#    such as ProtonDB Badges
+set -u
+VENDOR=/usr/share/solaire/vendor
+DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
+
+if [[ -f $VENDOR/winediscordipcbridge.exe ]]; then
+  mkdir -p "$DATA/solaire"
+  cmp -s "$VENDOR/winediscordipcbridge.exe" "$DATA/solaire/winediscordipcbridge.exe" \
+    || cp "$VENDOR/winediscordipcbridge.exe" "$DATA/solaire/winediscordipcbridge.exe"
+fi
+
+if [[ -d $HOME/homebrew ]]; then
+  mkdir -p "$DATA/Steam"
+  touch "$DATA/Steam/.cef-enable-remote-debugging"
+  [[ -d $HOME/.steam/steam ]] && touch "$HOME/.steam/steam/.cef-enable-remote-debugging"
+fi
+exit 0

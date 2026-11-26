@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [ { "Name": "SolaireOS" } ],
+        "Category": "Multimedia",
+        "Description": "Solaire Island: a pill in the menu bar that shows what's playing and expands for controls",
+        "Icon": "media-playback-start",
+        "Id": "org.solaireos.island",
+        "License": "GPL-2.0-or-later",
+        "Name": "Solaire Island",
+        "Version": "0.1"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

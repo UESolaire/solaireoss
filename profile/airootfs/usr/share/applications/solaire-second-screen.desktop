@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Second Screen
+Comment=Turn the second screen back on in Game Mode and show the app launcher
+Exec=solaire-second-screen --wake
+Icon=video-display
+Categories=Game;
+NoDisplay=false

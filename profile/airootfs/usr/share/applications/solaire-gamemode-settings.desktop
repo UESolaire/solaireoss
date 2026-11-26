@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Game Mode Settings
+Comment=Choose which screen Game Mode uses and how it starts
+Exec=solaire-gamemode-settings
+Icon=preferences-desktop-gaming
+Categories=Settings;Game;
